@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALLIN Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app" class="app-backdrop hidden">
+        <div class="bank-shell">
+            <!-- Subtle Isometric Pattern Layer -->
+            <div class="shell-pattern" aria-hidden="true"></div>
+
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="profile-block">
+                    <div class="avatar-ring">
+                        <img id="avatar-img" class="avatar-img hidden" alt="avatar" />
+                        <div id="avatar-fallback" class="avatar-fallback">A</div>
+                    </div>
+                    <div id="player-name" class="player-name">กำลังโหลด...</div>
+                    <div class="player-meta">
+                        <span id="player-id">ID -</span>
+                        <span id="player-phone" class="phone-chip hidden">โทร -</span>
+                    </div>
+                </div>
+
+                <nav class="nav-menu">
+                    <button class="nav-item active" data-tab="home">
+                        <span class="nav-indicator"></span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                        <span>หน้าหลัก</span>
+                    </button>
+
+                    <button class="nav-item" data-tab="history">
+                        <span class="nav-indicator"></span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <polyline points="12 7 12 12 15.5 14"></polyline>
+                        </svg>
+                        <span>ประวัติธุรกรรม</span>
+                    </button>
+
+                    <button class="nav-item" data-tab="security">
+                        <span class="nav-indicator"></span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                        </svg>
+                        <span>ความปลอดภัย PIN</span>
+                    </button>
+                </nav>
+
+                <button id="btn-logout" class="logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>ออกจากระบบ</span>
+                </button>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- TAB: HOME -->
+                <section id="tab-home" class="tab-panel active">
+                    <header class="top-header">
+                        <div class="brand-info">
+                            <h1 id="brand-name">ALLIN BANKING</h1>
+                            <p id="brand-subtitle">โปรดระวังมิจฉาชีพ เช็คให้ดีก่อนทำการโอนเงินทุกครั้ง</p>
+                        </div>
+
+                        <div class="balance-cards">
+                            <div class="stat-card">
+                                <span class="stat-label">จำนวนเงินฝาก</span>
+                                <span id="bank-balance" class="stat-value">$ 0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">เงินสดติดตัว</span>
+                                <span id="cash-balance" class="stat-value">$ 0</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- 3 Action Tabs -->
+                    <div class="action-grid">
+                        <button class="action-card active" data-mode="deposit">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <polyline points="19 12 12 19 5 12"></polyline>
+                                </svg>
+                            </div>
+                            <span>ฝากเงิน</span>
+                        </button>
+
+                        <button class="action-card" data-mode="withdraw">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                                    <polyline points="5 12 12 5 19 12"></polyline>
+                                </svg>
+                            </div>
+                            <span>ถอนเงิน</span>
+                        </button>
+
+                        <button class="action-card" data-mode="transfer">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </div>
+                            <span>โอนเงิน</span>
+                        </button>
+                    </div>
+
+                    <!-- Transaction Form Card -->
+                    <div class="tx-card">
+                        <div class="tx-card-header">
+                            <h2 id="tx-mode-title">ทำรายการ : ฝากเงิน</h2>
+                            <span id="transfer-fee-badge" class="fee-badge hidden">ค่าธรรมเนียม 0%</span>
+                        </div>
+
+                        <!-- Transfer Specific Controls -->
+                        <div id="transfer-fields" class="transfer-fields hidden">
+                            <div class="target-mode-row">
+                                <button type="button" class="target-mode-btn active" data-target-mode="id">โอนด้วย ID เซิร์ฟเวอร์</button>
+                                <button type="button" class="target-mode-btn" data-target-mode="phone">โอนด้วยเบอร์โทร (allin_phone)</button>
+                            </div>
+
+                            <div id="quick-contacts-wrap" class="quick-contacts-wrap hidden">
+                                <div class="quick-contacts-label">ผู้ติดต่อ / โอนล่าสุด (จากมือถือ)</div>
+                                <div id="quick-contacts-list" class="quick-contacts-list"></div>
+                            </div>
+
+                            <div class="transfer-inputs-row">
+                                <div class="input-wrap flex-1">
+                                    <input id="target-input" type="text" placeholder="ระบุ ID ผู้เล่นปลายทาง เช่น 1" autocomplete="off" />
+                                    <div id="target-preview" class="target-preview hidden"></div>
+                                </div>
+                                <div class="input-wrap flex-1">
+                                    <input id="note-input" type="text" maxlength="60" placeholder="หมายเหตุ (ไม่บังคับ)" autocomplete="off" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Amount Input -->
+                        <div class="input-wrap">
+                            <input id="amount-input" type="number" min="1" placeholder="ระบุจำนวนเงิน" autocomplete="off" />
+                        </div>
+
+                        <!-- Quick Amount Buttons -->
+                        <div id="quick-amounts" class="quick-amounts"></div>
+
+                        <!-- Submit Button -->
+                        <button id="btn-submit" class="submit-btn">
+                            <span class="btn-text">ยืนยันการทำรายการ</span>
+                            <span class="btn-spinner hidden"></span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- TAB: HISTORY -->
+                <section id="tab-history" class="tab-panel">
+                    <div class="history-header">
+                        <h2>ประวัติธุรกรรม</h2>
+                        <div class="history-controls">
+                            <div class="filter-pills">
+                                <button class="filter-pill active" data-filter="all">ทั้งหมด</button>
+                                <button class="filter-pill" data-filter="deposit">ฝากเงิน</button>
+                                <button class="filter-pill" data-filter="withdraw">ถอนเงิน</button>
+                                <button class="filter-pill" data-filter="transfer">โอนเงิน</button>
+                            </div>
+                            <input id="history-search" class="history-search" type="text" placeholder="ค้นหารายละเอียด..." autocomplete="off" />
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th>ประเภท</th>
+                                    <th>จำนวน</th>
+                                    <th>รายละเอียด</th>
+                                    <th>วันที่ทำรายการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tx-tbody"></tbody>
+                        </table>
+                        <div id="tx-empty" class="tx-empty hidden">ยังไม่มีประวัติธุรกรรม</div>
+                    </div>
+                </section>
+
+                <!-- TAB: SECURITY (PIN) -->
+                <section id="tab-security" class="tab-panel">
+                    <div class="security-header">
+                        <h2>ความปลอดภัย &amp; รหัส PIN</h2>
+                        <p>ตั้งค่าหรือเปลี่ยนรหัส PIN 4 หลักสำหรับยืนยันตัวตนก่อนเปิดธนาคารและโอนเงิน</p>
+                    </div>
+
+                    <div class="security-card">
+                        <div class="security-status-row">
+                            <div>
+                                <div class="security-status-title">สถานะรหัส PIN</div>
+                                <div id="pin-status-text" class="security-status-sub">เปิดใช้งานแล้ว</div>
+                            </div>
+                            <span id="pin-status-badge" class="status-badge active">ปลอดภัย</span>
+                        </div>
+
+                        <div class="security-form">
+                            <div id="current-pin-wrap" class="input-group">
+                                <label for="sec-current-pin">รหัส PIN ปัจจุบัน (4 หลัก)</label>
+                                <input id="sec-current-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+                            </div>
+                            <div class="input-group">
+                                <label for="sec-new-pin">รหัส PIN ใหม่ (4 หลัก)</label>
+                                <input id="sec-new-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+                            </div>
+                            <div class="input-group">
+                                <label for="sec-confirm-pin">ยืนยันรหัส PIN ใหม่</label>
+                                <input id="sec-confirm-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+                            </div>
+                            <button id="btn-save-pin" class="submit-btn">บันทึกรหัส PIN</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- PIN Modal (Unlock / Setup / Transfer Verify) -->
+        <div id="pin-modal" class="modal-overlay hidden">
+            <div class="pin-box">
+                <div class="pin-lock-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                    </svg>
+                </div>
+                <h3 id="pin-modal-title">กรุณากรอกรหัส PIN</h3>
+                <p id="pin-modal-sub">ใส่รหัส PIN 4 หลักเพื่อเข้าใช้งานระบบธนาคาร</p>
+
+                <div id="pin-dots" class="pin-dots">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div id="pin-error" class="pin-error hidden"></div>
+
+                <div class="numpad">
+                    <button class="num-key" data-num="1">1</button>
+                    <button class="num-key" data-num="2">2</button>
+                    <button class="num-key" data-num="3">3</button>
+                    <button class="num-key" data-num="4">4</button>
+                    <button class="num-key" data-num="5">5</button>
+                    <button class="num-key" data-num="6">6</button>
+                    <button class="num-key" data-num="7">7</button>
+                    <button class="num-key" data-num="8">8</button>
+                    <button class="num-key" data-num="9">9</button>
+                    <button class="num-key action-key" data-num="clear">ล้าง</button>
+                    <button class="num-key" data-num="0">0</button>
+                    <button class="num-key action-key" data-num="back">⌫</button>
+                </div>
+
+                <button id="pin-cancel-btn" class="pin-cancel-btn">ยกเลิก</button>
+            </div>
+        </div>
+
+        <!-- Digital Slip Modal -->
+        <div id="slip-modal" class="modal-overlay hidden">
+            <div class="slip-box">
+                <div class="slip-check">✓</div>
+                <h3 id="slip-title">สลิปทำรายการ</h3>
+                <div id="slip-amount" class="slip-amount">$0</div>
+                <div class="slip-divider"></div>
+                <div id="slip-rows" class="slip-rows"></div>
+                <button id="slip-close-btn" class="submit-btn">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
